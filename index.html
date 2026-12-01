@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>紫白飛星排盤</title>
+<style>
+:root{--bg:#faf7f2;--fg:#2a2622;--card:#fff;--bd:#d9d2c5;--ac:#7a4fb3;--sh:#2b6cb0;--xi:#c05621;--yn:#6b6b6b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1a1f;--fg:#ece7df;--card:#27242c;--bd:#433e4b;--ac:#b595e6;--sh:#7fb4f0;--xi:#f0a36b;--yn:#a9a9a9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1a1f;--fg:#ece7df;--card:#27242c;--bd:#433e4b;--ac:#b595e6;--sh:#7fb4f0;--xi:#f0a36b;--yn:#a9a9a9;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:auto;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;padding:12px;max-width:520px}
+h1{font-size:19px;margin:4px 0 10px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;padding:9px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;font-size:15px}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+label{font-size:12px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:110px}
+select,input{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg);font-size:15px;width:100%;box-sizing:border-box}
+#info{font-size:13px;line-height:1.6;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.c{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:4px 3px 5px;display:grid;grid-template-columns:1fr 1fr;gap:2px 0;text-align:center;align-content:start}
+.c.z{border:2px solid var(--sh)}.c.x{border:2px solid var(--xi)}
+.d{grid-column:1/3;font-size:11px;font-weight:600}
+.d small{display:block;font-weight:400;font-size:9px;opacity:.7;line-height:1.3}
+.st{display:flex;flex-direction:column;align-items:center;gap:1px}
+.st.w{grid-column:1/3;flex-direction:row;justify-content:center;gap:5px;flex-wrap:wrap}
+.st i{font-style:normal;font-size:10px;font-weight:600}
+.st u{text-decoration:none;font-size:9px;opacity:.7}
+.n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;border:1px solid rgba(128,128,128,.5)}
+.s1,.s6,.s8{background:#f4f4f4;color:#222}.s2{background:#3a3a3a;color:#fff}.s3{background:#2a9d8f;color:#fff}.s4{background:#3aa65a;color:#fff}.s5{background:#f2c230;color:#222}.s7{background:#d33;color:#fff}.s9{background:#8e44ad;color:#fff}
+.st.sh i{color:var(--sh)}.st.xi i{color:var(--xi)}.st.yn i{color:var(--yn)}
+.tag{position:absolute;top:2px;right:3px;font-size:10px;color:#fff;border-radius:4px;padding:0 4px}
+.tg1{background:var(--sh)}.tg2{background:var(--xi)}
+.note{font-size:12px;opacity:.75;margin-top:10px;line-height:1.55}
+.lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;margin-top:8px}
+</style><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7a4fb3">
+<meta name="author" content="丸島記事">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>.ft{margin-top:16px;padding-top:10px;border-top:1px solid var(--bd);font-size:12px;text-align:center;opacity:.8;line-height:1.7}.ft a{color:var(--ac)}</style>
+</head><body>
+<h1>紫白飛星排盤</h1>
+<div class="tabs"><button id="t1" class="on">空間盤</button><button id="t2">時間盤</button></div>
+<div class="row">
+<label>盤面上方（羅盤度數）<select id="top"></select></label>
+<label>元運<select id="yun"></select></label>
+</div>
+<div id="sp">
+<div class="row">
+<label>向度數（0–360°，羅盤實測）<input type="number" id="deg" min="0" max="360" step="0.5" value="0"></label>
+<label>快選向山（取該山中線）<select id="q"></select></label>
+</div>
+<div class="row"><label>替卦<select id="ti"><option value="a">自動（兼向且出卦或陰陽異才替）</option><option value="n">不用替卦</option><option value="y">強制替卦</option></select></label></div>
+</div>
+<div class="row" id="tm" style="display:none"><label>日期<input type="date" id="dt"></label></div>
+<div id="info"></div>
+<div class="grid" id="grid"></div>
+<div class="lg" id="lg"></div>
+<div class="note" id="note"></div>
+<div class="ft">製作者：丸島記事<br><a href="https://wandown.blogspot.com" target="_blank" rel="noopener">https://wandown.blogspot.com</a><br>參考：《中州派玄空學》</div>
+<script>
+const NAMES="壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥",
+YY="+--"+"-++"+"+--"+"-++"+"+--"+"-++"+"+--"+"-++",
+PN=[1,8,3,4,9,2,7,6],DIR=["北","東北","東","東南","南","西南","西","西北"],
+PAL=["坎","艮","震","巽","離","坤","兌","乾"],
+SN=["","一白","二黑","三碧","四綠","五黃","六白","七赤","八白","九紫"],
+ORDER=[7,6,1,4,0,5,2,3],KS=[7,0,1,6,'C',2,5,4,3];
+const TI={};[["子癸甲申",1],["壬卯乙未坤",2],["乾亥辰巽巳戌",6],["酉辛丑艮丙",7],["寅午庚丁",9]].forEach(([s,n])=>[...s].forEach(c=>TI[c]=n));
+const $=id=>document.getElementById(id);let mode=1;
+const mod=(a,b)=>((a%b)+b)%b;
+const fmt=x=>(Math.round(x*10)/10)+"°";
+function fly(c,fwd){const r=[];for(let i=1;i<=8;i++)r[ORDER[i-1]]=fwd?(c-1+i)%9+1:mod(c-1-i,9)+1;r.C=c;return r}
+function dir(n,m){return n==5?YY[m]=="+":YY[PN.indexOf(n)*3+m%3]=="+"}
+const mi=d=>Math.floor(mod(d-337.5,360)/15);
+const cen=m=>mod(m*15+345,360);
+const rng=d=>fmt(mod(d*45-22.5,360))+"–"+fmt(mod(d*45+22.5,360));
+const chip=(cls,lab,n)=>`<div class="st ${cls}"><i>${lab}</i><span class="n s${n}">${n}</span><u>${SN[n]}</u></div>`;
+const U=(y,m,d)=>Date.UTC(y,m-1,d)/864e5;
+function yearStar(y){let c=11-(y%9||9);return c>9?c-9:c}
+function monthInfo(y,m,d){
+const B=[[1,6],[2,4],[3,6],[4,5],[5,6],[6,6],[7,7],[8,8],[9,8],[10,8],[11,7],[12,7]];
+let k=0;for(let i=0;i<12;i++)if(m>B[i][0]||(m==B[i][0]&&d>=B[i][1]))k=i;
+const idx=m==1?(d>=6?12:11):k;
+const ys=(m<2||(m==2&&d<4))?y-1:y;
+const b=mod(ys-4,12),st=[0,6,3,9].includes(b)?8:[4,10,1,7].includes(b)?5:2;
+return{ys,c:mod(st-1-(idx-1),9)+1}}
+const jz=day=>mod(day-U(1949,10,1),60);
+const nJZ=day=>{const k=jz(day);return k<=30?day-k:day+60-k};
+function dayStar(y,m,d){const day=U(y,m,d),sols=[];
+for(let yy=y-1;yy<=y+1;yy++)sols.push([U(yy,6,21),0],[U(yy,12,22),1]);
+sols.sort((a,b)=>a[0]-b[0]);let i=0;while(i+1<sols.length&&sols[i+1][0]<=day)i++;
+let S0=nJZ(sols[i][0]);if(day<S0){i--;S0=nJZ(sols[i][0])}
+const yang=sols[i][1]==1,n=Math.min(2,Math.floor((day-S0)/60)),r=day-S0-n*60,st=(yang?[1,7,4]:[9,3,6])[n];
+return yang?(st-1+r)%9+1:mod(st-1-r,9)+1}
+function init(){
+$("top").innerHTML=DIR.map((n,i)=>`<option value="${i}">${n} ${i*45}°${i==0?"（預設）":""}</option>`).join("");
+$("yun").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<option ${n==9?"selected":""}>${n}</option>`).join("");
+$("q").innerHTML='<option value="">—</option>'+[...NAMES].map((c,i)=>`<option value="${cen(i)}">向${c} ${fmt(cen(i))}</option>`).join("");
+$("q").onchange=e=>{if(e.target.value!=="")$("deg").value=e.target.value;draw()};
+const t=new Date();$("dt").value=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+["top","yun","deg","ti","dt"].forEach(i=>$(i).onchange=draw);$("deg").oninput=draw;
+$("t1").onclick=()=>{mode=1;draw()};$("t2").onclick=()=>{mode=2;draw()};draw()}
+function draw(){
+$("t1").className=mode==1?"on":"";$("t2").className=mode==2?"on":"";
+$("sp").style.display=mode==1?"block":"none";$("tm").style.display=mode==2?"flex":"none";
+const t=+$("top").value,Y=+$("yun").value,yun=fly(Y,true);let h="",lg="";
+const hd=d=>`<div class="d">${DIR[d]}・${PAL[d]}<small>${rng(d)}<br>${NAMES.substr(d*3,3)}</small></div>`;
+if(mode==1){
+const fd=mod(parseFloat($("deg").value)||0,360),zd=mod(fd+180,360),
+x=mi(fd),m=mi(zd),diff=mod(fd-cen(x)+180,360)-180,
+pz=Math.floor(m/3),px=Math.floor(x/3);
+const nb0=mod(x+(diff>0?1:-1),24),need=Math.floor(nb0/3)!=px||YY[nb0]!=YY[x];
+const ti=$("ti").value=="y"||($("ti").value=="a"&&Math.abs(diff)>4.5&&need);
+let sn=yun[pz],xn=yun[px];const sn0=sn,xn0=xn;
+const rep=(n,mm)=>n==5?mm:PN.indexOf(n)*3+mm%3;
+const sd=dir(sn,m),xd=dir(xn,x),sm=rep(sn,m),xm=rep(xn,x);
+if(ti){sn=TI[NAMES[sm]];xn=TI[NAMES[xm]]}
+const S=fly(sn,sd),X=fly(xn,xd);
+const nb=mod(x+(diff>0?1:-1),24),ad=Math.abs(diff);
+const jian=ad<=4.5?`正向（中央9°內，偏${fmt(ad)}）`:`向兼${NAMES[nb]}（偏${fmt(ad)}，在兩側3°兼向區）：${Math.floor(nb/3)==px?"同宮":"出卦（跨宮）"}、${YY[nb]==YY[x]?"陰陽相同":"陰陽相異"}→${need?"須用替星":"同宮同陰陽，不用替"}`;
+$("info").innerHTML=`<b>${Y}運　坐${NAMES[m]}（${fmt(zd)}）向${NAMES[x]}（${fmt(fd)}）</b><br>${jian}｜${ti?"替卦盤：山首"+sn0+"→取"+NAMES[sm]+"山替星，"+sn+"入中；向首"+xn0+"→取"+NAMES[xm]+"山替星，"+xn+"入中":"一般盤：山首"+sn+"、向首"+xn}`;
+KS.forEach(k=>{if(k=="C"){h+=`<div class="c"><div class="d">中宮</div>${chip("sh","山",S.C)}${chip("xi","向",X.C)}${chip("yn w","運",Y)}</div>`;return}
+const d=mod(t+k,8),tag=d==pz?'<span class="tag tg1">坐</span>':d==px?'<span class="tag tg2">向</span>':"";
+h+=`<div class="c ${d==pz?"z":d==px?"x":""}">${tag}${hd(d)}${chip("sh","山",S[d])}${chip("xi","向",X[d])}${chip("yn w","運",yun[d])}</div>`});
+lg=`<span style="color:var(--sh)">■ 山星（人丁、健康）</span><span style="color:var(--xi)">■ 向星（財運）</span><span style="color:var(--yn)">■ 運星（當運）</span><span>藍框＝坐宮　橘框＝向宮</span>`;
+$("note").textContent="羅盤度數：北為0°、順時針增加（東90°、南180°、西270°）。上方選項可把盤面頂端改成任一方位，方便對照房屋平面圖。替卦依《中州派玄空學》：兼度超出正線（中央9°，即±4.5°）且兼山出卦、或同宮而陰陽相異才用替星，同宮同陰陽則不替；取山首（向首）星所在宮、與坐山（向山）同元龍之山的替星入中，順逆依該山陰陽。已用書中七運子山午向兼壬丙例核對無誤。"}
+else{const[yy,mm,dd]=$("dt").value.split("-").map(Number),
+M=monthInfo(yy,mm,dd),ys=yearStar(M.ys),Yr=fly(ys,true),Mo=fly(M.c,true),ds=dayStar(yy,mm,dd),Dy=fly(ds,true);
+$("info").innerHTML=`<b>${yy}/${mm}/${dd}</b>　年${SN[ys]}・月${SN[M.c]}・日${SN[ds]}入中（${Y}運）`;
+KS.forEach(k=>{const d=k=="C"?"C":mod(t+k,8);
+h+=`<div class="c">${d=="C"?'<div class="d">中宮</div>':hd(d)}${chip("sh","年",Yr[d])}${chip("xi","月",Mo[d])}${chip("yn","日",Dy[d])}${chip("yn","運",yun[d])}</div>`});
+lg=`<span style="color:var(--sh)">■ 年星</span><span style="color:var(--xi)">■ 月星</span><span style="color:var(--yn)">■ 日星・運星</span>`;
+$("note").textContent="年以立春、月以節氣為界（日期為近似值，交節當天請再核對）。日星依冬至陽遁、夏至陰遁與甲子日推算，未處理超神接氣的閏局。"}
+$("grid").innerHTML=h;$("lg").innerHTML=lg}
+init();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
